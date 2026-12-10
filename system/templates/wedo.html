@@ -1,0 +1,175 @@
+
+{% extends "base.html" %}
+
+{% block title %}What We Do | Ruvimbo Charity Programme{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/wedo.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="wedo-hero">
+    <div class="wedo-hero-content">
+        <span class="section-eyebrow">OUR WORK</span>
+        <h1>Small Acts of Kindness.<br>Meaningful Change.</h1>
+        <p>
+            We bring people together to provide essential support
+            and necessities to young people and communities in need.
+        </p>
+        <a href="{{ url_for('views.payment') }}" class="wedo-btn">
+            Support Our Cause
+        </a>
+    </div>
+</section>
+
+<!-- Introduction -->
+<section class="wedo-intro">
+    <div class="wedo-container">
+        <span class="section-eyebrow">HOW YOU CAN HELP</span>
+        <h2>Every Contribution Makes a Difference</h2>
+        <p>
+            We welcome donations from individuals who want to make
+            a positive difference. Whether you contribute essential
+            items or financial support, your generosity helps us
+            provide basic necessities to those who need them.
+        </p>
+    </div>
+</section>
+
+<!-- Donation Categories -->
+<section class="donation-section">
+    <div class="wedo-container">
+        <div class="donation-heading">
+            <span class="section-eyebrow">WHAT WE ACCEPT</span>
+            <h2>Ways to Give</h2>
+            <p>
+                There are many ways to support our work.
+                Here are some of the contributions we welcome.
+            </p>
+        </div>
+
+        <div class="donation-grid">
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Food</h3>
+                <p>
+                    Non-perishable food donations to help provide
+                    essential nourishment to people in need.
+                </p>
+            </article>
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Feminine Hygiene</h3>
+                <p>
+                    Sanitary pads and other feminine hygiene
+                    products to support young women and girls.
+                </p>
+            </article>
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h3>Clothing</h3>
+                <p>
+                    Clothing donations to help provide basic
+                    necessities to individuals in need.
+                </p>
+            </article>
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>School Stationery</h3>
+                <p>
+                    Stationery and learning supplies to support
+                    young people's educational needs.
+                </p>
+            </article>
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h3>Toys</h3>
+                <p>
+                    Toys that can bring joy and encouragement
+                    to children and young people.
+                </p>
+            </article>
+
+            <article class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>Cash Donations</h3>
+                <p>
+                    Financial contributions that help us purchase
+                    essential items for those who need support.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- Financial Transparency -->
+<section class="donation-transparency">
+    <div class="wedo-container transparency-layout">
+
+        <div class="transparency-icon">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+
+        <div class="transparency-content">
+            <span class="section-eyebrow">YOUR CONTRIBUTION MATTERS</span>
+            <h2>How We Handle Cash Donations</h2>
+
+            <p>
+                All cash donations are safely handled and deposited
+                into the charity's bank account. This means the
+                contributions are secured once they are received.
+            </p>
+
+            <p>
+                We do not give direct cash funds to young people.
+                Instead, donated funds are used to purchase basic
+                necessities such as school stationery, sanitary pads
+                and fresh food.
+            </p>
+
+            <div class="transparency-note">
+                <i class="fas fa-check-circle"></i>
+                Donations are used to provide practical support
+                and essential items.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="wedo-cta">
+    <div class="wedo-container">
+        <span class="section-eyebrow">MAKE A DIFFERENCE</span>
+        <h2>Your Generosity Can Change Lives</h2>
+        <p>
+            Every contribution counts. Join us in supporting
+            young people and communities in need.
+        </p>
+        <a href="{{ url_for('views.payment') }}" class="wedo-btn">
+            Donate Today
+        </a>
+    </div>
+</section>
+
+{% endblock %}

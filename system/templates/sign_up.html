@@ -1,0 +1,90 @@
+{% extends "base.html" %} {% block title %}Create Account | Ruvimbo Charity
+Programme{% endblock %} {% block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/auth.css') }}"
+/>
+{% endblock %} {% block content %}
+<section class="auth-section">
+  <div class="auth-container signup-container">
+    <div class="auth-image">
+      <div class="auth-image-content">
+        <span class="section-eyebrow">BE PART OF THE CHANGE</span>
+        <h1>Kindness Begins With People Like You.</h1>
+        <p>
+          Create an account and join a community committed to supporting young
+          people and those in need.
+        </p>
+      </div>
+    </div>
+
+    <div class="auth-form-wrapper">
+      <div class="auth-form-content">
+        <span class="section-eyebrow">JOIN OUR COMMUNITY</span>
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Fill in your details to get started.</p>
+
+        <form method="POST" class="auth-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="auth-field">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Enter your first name"
+              autocomplete="given-name"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="password1">Password</label>
+            <input
+              type="password"
+              id="password1"
+              name="password1"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="password2">Confirm Password</label>
+            <input
+              type="password"
+              id="password2"
+              name="password2"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <button type="submit" class="auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-switch">
+          Already have an account?
+          <a href="{{ url_for('auth.login') }}">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

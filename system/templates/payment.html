@@ -1,0 +1,106 @@
+{% extends "base.html" %} {% block title %}Make a Donation | Ruvimbo Charity
+Programme{% endblock %} {% block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/payment.css') }}"
+/>
+{% endblock %} {% block content %}
+<section class="donation-section">
+  <div class="donation-container">
+    <div class="donation-heading">
+      <span class="section-eyebrow">MAKE A DIFFERENCE</span>
+      <h1>Your Kindness Can Change a Life.</h1>
+      <p>
+        Every contribution helps us provide essential support to young people
+        and communities in need.
+      </p>
+    </div>
+
+    <div class="donation-card">
+      <div class="donation-card-heading">
+        <h2>Make Your Donation</h2>
+        <p>Complete the details below to continue to secure checkout.</p>
+      </div>
+
+      <form
+        action="{{ url_for('views.charge') }}"
+        method="POST"
+        class="donation-form"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="donation-field">
+          <label for="cus_name">Full Name</label>
+          <input
+            type="text"
+            id="cus_name"
+            name="cus_name"
+            placeholder="Enter your full name"
+            minlength="2"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="donation-field">
+          <label for="mail">Email Address</label>
+          <input
+            type="email"
+            id="mail"
+            name="mail"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="donation-field">
+          <label for="amount">Donation Amount (ZAR)</label>
+          <div class="donation-amount-input">
+            <span>R</span>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              placeholder="100.00"
+              min="1.00"
+              step="0.01"
+              required
+            />
+          </div>
+          <small>Minimum donation: R1.00</small>
+        </div>
+
+        <div class="donation-field">
+          <label for="message">Donation Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            minlength="2"
+            maxlength="1000"
+            placeholder="Tell us what inspired your donation..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="donation-security-note">
+          <i class="fas fa-lock"></i>
+          <span>
+            Secure payment processing powered by Paystack. Your card details are
+            entered on Paystack's checkout page.
+          </span>
+        </div>
+
+        <button type="submit" class="donation-submit">
+          Continue to Secure Payment
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+
+    <p class="donation-thank-you">
+      Thank you for being part of something meaningful.
+    </p>
+  </div>
+</section>
+{% endblock %}

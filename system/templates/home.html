@@ -1,0 +1,211 @@
+{% extends "base.html" %} {% block title %}Home | Ruvimbo Charity Programme{%
+endblock %} {% block page_styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/home.css') }}"
+/>
+{% endblock %} {% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="eyebrow">RUVIMBO CHARITY PROGRAMME</span>
+
+      <h1>
+        Small Contributions
+        <span>Towards Big Changes.</span>
+      </h1>
+
+      <p>
+        Together, we can support disadvantaged youth and create meaningful
+        change across Southern Africa.
+      </p>
+
+      <div class="hero-actions">
+        <a href="{{ url_for('views.payment') }}" class="btn btn-brand btn-lg">
+          Support Our Cause
+        </a>
+
+        <a
+          href="{{ url_for('views.about') }}"
+          class="btn btn-outline-light btn-lg"
+        >
+          Learn About Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="hero-decoration"></div> -->
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro-section section-padding">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">WHO WE ARE</span>
+      <h2>Small Acts. Meaningful Change.</h2>
+      <p>Our aim is to support disadvantaged youth across Southern Africa.</p>
+    </div>
+
+    <div class="row align-items-center g-5 mt-3">
+      <div class="col-lg-6">
+        <div class="intro-visual">
+          <img
+            src="{{ url_for('static', filename='img/community.jpg') }}"
+            alt="A volunteer helping members of the community"
+          />
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <h3>Making a Difference Where It Matters</h3>
+
+        <p>
+          Ruvimbo Programme is committed to supporting people and communities
+          through practical assistance and acts of kindness.
+        </p>
+
+        <p>
+          Our initiatives include feeding the homeless, supplying sanitary
+          products to girls, advocating for mental health, and providing
+          essential items to young women and men.
+        </p>
+
+        <p>
+          We welcome donations such as non-perishable food, feminine hygiene
+          products, clothing, toys and financial contributions.
+        </p>
+
+        <p>
+          Accountability, trust and transparency remain central to our work and
+          our commitment to everyone who supports the programme.
+        </p>
+
+        <a href="{{ url_for('views.about') }}" class="text-link">
+          Discover Our Story →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR CAUSES -->
+<section class="causes-section section-padding">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">HOW WE HELP</span>
+      <h2>Supporting Communities</h2>
+      <p>Every contribution can help provide essential support.</p>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="cause-card">
+          <div class="cause-icon">♡</div>
+          <h4>Food Assistance</h4>
+          <p>
+            Supporting people experiencing hardship through food donations and
+            community outreach.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cause-card">
+          <div class="cause-icon">✿</div>
+          <h4>Menstrual Health</h4>
+          <p>Helping girls access essential feminine hygiene products.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cause-card">
+          <div class="cause-icon">♡</div>
+          <h4>Mental Health</h4>
+          <p>
+            Advocating for mental health awareness and the wellbeing of young
+            people.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="cause-card">
+          <div class="cause-icon">✦</div>
+          <h4>Essential Supplies</h4>
+          <p>
+            Providing basic necessities such as clothing and other useful items.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY IMPACT -->
+<section class="impact-section section-padding">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow">OUR COMMUNITY STORY</span>
+
+        <h2>Coming Together to Make a Difference</h2>
+
+        <p>
+          In celebration of Ruvimbo Programme's first anniversary, our South
+          African team supported @dandelionlahh at their second Feed My
+          Community event on 6 June.
+        </p>
+
+        <p>
+          The team donated bread and sanitary pads, helping provide food to 100
+          children. The event was a success.
+        </p>
+
+        <p>
+          We are proud to support organisations doing meaningful work in
+          communities across South Africa.
+        </p>
+
+        <a
+          href="{{ url_for('views.payment') }}"
+          class="btn btn-brand btn-lg mt-3"
+        >
+          Make a Contribution
+        </a>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="impact-visual">
+          <div class="impact-overlay">
+            <span>100</span>
+            <p>Children fed at the Feed My Community event</p>
+            <small>As reported in the original project content</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CALL TO ACTION -->
+<section class="cta-section">
+  <div class="container text-center">
+    <span class="eyebrow">BE PART OF THE CHANGE</span>
+
+    <h2>Every Contribution Counts.</h2>
+
+    <p>
+      Your support can help us continue making a difference in the lives of
+      those who need it.
+    </p>
+
+    <a href="{{ url_for('views.payment') }}" class="btn btn-light btn-lg">
+      Donate Today
+    </a>
+  </div>
+</section>
+
+{% endblock %}

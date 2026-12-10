@@ -1,0 +1,47 @@
+ {% extends "base.html" %}
+
+{% block title %}Donation Successful | Ruvimbo Charity Programme{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="payment-success-section">
+    <div class="payment-success-card">
+
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <span class="section-eyebrow">PAYMENT CONFIRMED</span>
+
+        <h1>Thank You for Your Generosity!</h1>
+
+        <p class="success-message">
+            Your donation has been successfully received.
+            Your kindness helps us continue supporting young people
+            and communities in need.
+        </p>
+
+        <div class="success-amount">
+            <span>Your contribution</span>
+            <strong>{{ amount }}</strong>
+        </div>
+
+        <div class="donation-reference">
+            <span>Donation Reference</span>
+            <strong>{{ donation.payment_reference }}</strong>
+        </div>
+
+        <p class="success-footer">
+            Every act of kindness makes a difference.
+        </p>
+
+        <a href="{{ url_for('views.home') }}" class="success-home-button">
+            Return Home
+        </a>
+
+    </div>
+</section>
+{% endblock %}
