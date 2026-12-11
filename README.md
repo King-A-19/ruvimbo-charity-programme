@@ -1,112 +1,214 @@
-# RUVIMBO CHARITY PROGRAM
+# Ruvimbo Charity Programme
 
-This is a simple web application built with Flask that enables online payments for a charity organization using Stripe as the payment processor.
+A modernized charity donation platform built with **Flask** and integrated with **Paystack** to support secure online donations in South African Rand (ZAR).
 
-#### Video Demo:  <https://youtu.be/iaJVcliVi4k>
+The Ruvimbo Charity Programme aims to support underprivileged youth in Southern Africa by collecting donations that help provide essential items such as school stationery, sanitary products, clothing and food.
 
-#### Description:
+## Features
 
-Basically this program is about helping the deprived youth of Southern Africa. We are collecting donations from different location. Donations of any kind excluding food products will be accepted, be it feminine hygiene products, clothing, school stationery, toys or cash donations. VERY IMPORTANT: ALL CASH DONATIONS ARE SAFELY HANDLED AND DEPOSITED INTO THE CHARITY BANK WHICH MEANS THEY'RE SECURED FROM THE MOMENT THEY'RE SENT. WE DON'T GIVE DIRECT CASH FUNDS TO THE YOUTH BUT IT IS USED TO BUY ALL BASIC NECESSITIES FOR THEM e.g. School stationery, sanitary pads, fresh food and etc.
+- **Responsive interface** – modern, mobile-friendly pages.
+- **User authentication** – account registration, login and logout.
+- **Donation processing** – accept donations in ZAR through Paystack Checkout.
+- **Payment verification** – verify transactions against Paystack before marking donations as successful.
+- **Webhook integration** – securely process Paystack payment notifications using signature verification.
+- **Donation records** – store donor details, payment references, amounts and transaction statuses.
+- **Database support** – SQLite for local development, with PostgreSQL connection support.
+- **Security measures** – password hashing, CSRF protection and secure session-cookie configuration.
 
-#### Prerequisites:
+## Technology Stack
 
-To run this application, make sure you have the following installed:
+| Area | Technologies |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite, SQLAlchemy, PostgreSQL support |
+| Authentication | Flask-Login, Werkzeug |
+| Payments | Paystack API |
+| Forms and security | Flask-WTF, CSRF protection |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Version control | Git, GitHub |
 
-- Python (version 3.6 or higher)
-- Flask (version 2.0.1 or higher)
-- Stripe API keys (publishable key and secret key)
+## Project Structure
 
-#### Installation:
+```text
+CHARITY-PROGRAM/
+├── instance/
+│   └── database.db
+├── system/
+│   ├── static/
+│   │   ├── css/
+│   │   ├── font-aws/
+│   │   ├── img/
+│   │   └── js/
+│   ├── templates/
+│   │   ├── about.html
+│   │   ├── base.html
+│   │   ├── home.html
+│   │   ├── login.html
+│   │   ├── payment.html
+│   │   ├── sign_up.html
+│   │   ├── success_payment.html
+│   │   └── wedo.html
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── models.py
+│   ├── payments.py
+│   └── views.py
+├── .env.example
+├── .gitignore
+├── app.py
+├── migrate_payments.py
+├── requirements.txt
+├── verify_payments.py
+└── README.md
+```
 
-pip install flask-sqlalchemy
-pip install flask-login
-pip install stripe
+## Getting Started
 
-#### Start the application:
+### Prerequisites
 
-flask run
+- Python 3.10 or later recommended.
+- Git.
+- A Paystack account for payment integration testing.
 
-The application will be available at http://localhost:5000.
+### 1. Clone the repository
 
-#### File Descriptions:
+```bash
+git clone https://github.com/King-A-19/ruvimbo-charity-programme.git
+cd ruvimbo-charity-programme
+```
 
-app.py: is run to start the website.
+### 2. Create a virtual environment
 
-views.py: The main Flask application file containing the routes and payment handling logic.
+**Windows (PowerShell):**
 
-models.py: This file includes the database schema (sqlalchemy) and necessary table structures for the project. It should be executed to set up the database before running the application.
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-auth.py: This module provides utility functions used throughout the application. It includes functions for email validation, and password hashing.
+**macOS / Linux:**
 
-init.py_ it makes the _system_ folder a python package
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-templates/: Directory containing the HTML templates for rendering the web pages.
+### 3. Install dependencies
 
-static/: Directory for static assets like css files, fonts,images and javacripts files.
+```bash
+python -m pip install -r requirements.txt
+```
 
-#### Design Choices:
+### 4. Configure environment variables
 
-During the development of the "RUVIMBO CHARITY PROGRAM" project, several design choices were debated and made. Here are some of the key decisions and the reasons behind them:
+Create a `.env` file from the example:
 
-Database Schema: We carefully designed the database schema to ensure optimal performance and data integrity. We used normalized tables to eliminate data redundancy and applied appropriate indexing to speed up query execution.
+**Windows (PowerShell):**
 
-Password Hashing: Security is a top priority for the "RUVIMBO CHARITY PROGRAM" project. We implemented a robust password hashing mechanism using bcrypt to protect user passwords. This ensures that even in the event of a data breach, user passwords remain securely encrypted.
+```powershell
+Copy-Item .env.example .env
+```
 
-Responsive UI: We made the application's user interface responsive and mobile-friendly to provide a seamless experience across different devices. This design choice enables users to access and manage their tasks conveniently from their desktop computers, tablets, or smartphones.
+**macOS / Linux:**
 
-#### Usage:
+```bash
+cp .env.example .env
+```
 
-Visit the home page of the application in your web browser.
-Find and click the "Donate" button.
-You will be redirected to the Stripe Checkout page where you fill up the forms to complete the payment.
-On Stripe Checkout page for the card enter quad number 4242 4242 4242 4242, enter greater year and on CVC and ZIP enter any digits
-After successful payment, you will see a confirmation page with a thank you message.
+Add your configuration to `.env`:
 
-#### Directory Structure:
+```dotenv
+FLASK_SECRET_KEY=your-generated-secret-key
+PAYSTACK_PUBLIC_KEY=your-paystack-public-key
+PAYSTACK_SECRET_KEY=your-paystack-secret-key
+FLASK_ENV=development
+DATABASE_URL=
+```
 
-The project directory structure is as follows:
+- `FLASK_SECRET_KEY`: A securely generated secret used by Flask.
+- `PAYSTACK_PUBLIC_KEY`: Your Paystack public key.
+- `PAYSTACK_SECRET_KEY`: Your Paystack secret key.
+- `FLASK_ENV`: Set to `development` for local development.
+- `DATABASE_URL`: Optional database connection string. Leave empty to use the default SQLite database.
 
-project/
-  ├── instance/
-  │   ├── database.db
-  │
-  ├── system/
-  │   ├── _init_.py
-  │   ├── auth.py
-  │   ├── models.py
-  │   └── views.py
-  ├── static/
-  ├── css/
-  │   ├── nav.css
-  │   └── payment.css
-  ├── font-aws/
-  │   ├── all.css
-  │   └── all.js
-  ├── img/
-  │   ├── bg.jpg
-  │   ├── charity.jpg
-  │   ├── hands.jpg
-  │   ├── help.jpg
-  │   ├── icons.png
-  │   └── youth.jpg
-  ├── js/
-  │   └── payment.js
-  │
-  ├── templates/
-  │   ├── about.html
-  │   ├── base.html
-  │   ├── home.html
-  │   ├── login.html
-  │   ├── payment.html
-  │   ├── sign_up.html
-  │   ├── success_payment.html
-  │   └── wedo.html
-  │
-  ├── app.py
-  └── README.md
+**Important:** Never commit your `.env` file or expose your Paystack secret key. The `.env.example` file contains placeholders only.
 
-#### References:
+### 5. Run the application
 
-Integrating Stripe payments with Flask (Article on DEV Community)[1]
-Flask Stripe Payment App (GitHub Repository)[2]
-Stripe Payments with Python Flask (GitHub Repository)[3]
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Paystack Integration
+
+The application uses Paystack to process donations in South African Rand (ZAR).
+
+The payment workflow:
+
+1. A donor completes the donation form.
+2. The application validates the submitted information and saves a pending donation record.
+3. A transaction is initialized through the Paystack API.
+4. The donor is redirected to Paystack Checkout.
+5. Paystack redirects the donor back to the application.
+6. The application verifies the transaction reference, amount, currency and payment status.
+7. A signed Paystack webhook provides an additional payment confirmation mechanism.
+8. Successful donations are recorded in the database.
+
+### Webhook Configuration
+
+Configure the following endpoint in your Paystack dashboard:
+
+```text
+https://your-domain.com/payment/webhook
+```
+
+The webhook endpoint verifies the `X-Paystack-Signature` header before processing payment notifications.
+
+**Payment testing:** The current integration has been tested using Paystack test-mode credentials. No live payments should be processed until production credentials, webhook configuration and deployment settings have been configured and verified.
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/about` | About the charity |
+| `/wedo` | What we do |
+| `/login` | User login |
+| `/sign-up` | Account registration |
+| `/logout` | User logout |
+| `/payment` | Donation page |
+| `/charge` | Initialize a donation |
+| `/payment/callback` | Paystack payment callback |
+| `/payment/webhook` | Paystack webhook |
+| `/success_payment` | Donation confirmation |
+
+## Database
+
+The SQLite database is created locally when the application initializes. Local database files are excluded from version control.
+
+## Security Considerations
+
+- Passwords are hashed before being stored.
+- CSRF protection is enabled.
+- Secret keys are loaded through environment variables.
+- Payment status is verified with Paystack rather than relying solely on the browser redirect.
+- Webhook signatures are checked using HMAC SHA-512.
+- Sensitive environment files and local database files are excluded from version control.
+
+## Future Improvements
+
+- Production deployment and PostgreSQL configuration.
+- Donation management dashboard.
+- Automated donor email notifications.
+- Improved donation reporting and analytics.
+- Additional automated tests.
+
+---
+
+*Built as a charity platform modernization project, with a focus on backend development, payment integration, database management and secure web application practices.*
